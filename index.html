@@ -1,0 +1,538 @@
+<style>
+  :root {
+    --ground: #F5F6F8;
+    --surface: #FFFFFF;
+    --ink: #171B22;
+    --muted: #59616E;
+    --faint: #828A96;
+    --line: #E3E6EA;
+    --line-strong: #D2D7DE;
+    --accent: #A65E00;
+    --accent-soft: #F3E7D2;
+    --pos: #1F7A46;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
+    --maxw: 1060px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0D1117;
+      --surface: #151A21;
+      --ink: #E7EDF4;
+      --muted: #9AA6B4;
+      --faint: #6E7A88;
+      --line: #232B35;
+      --line-strong: #2E3742;
+      --accent: #F0A93C;
+      --accent-soft: #241B0F;
+      --pos: #4FB37A;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #F5F6F8; --surface: #FFFFFF; --ink: #171B22; --muted: #59616E;
+    --faint: #828A96; --line: #E3E6EA; --line-strong: #D2D7DE; --accent: #A65E00;
+    --accent-soft: #F3E7D2; --pos: #1F7A46;
+  }
+  :root[data-theme="dark"] {
+    --ground: #0D1117; --surface: #151A21; --ink: #E7EDF4; --muted: #9AA6B4;
+    --faint: #6E7A88; --line: #232B35; --line-strong: #2E3742; --accent: #F0A93C;
+    --accent-soft: #241B0F; --pos: #4FB37A;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .eyebrow::before {
+    content: ""; width: 7px; height: 7px; background: var(--accent);
+    display: inline-block; transform: rotate(45deg);
+  }
+
+  /* ---- Masthead ---- */
+  header.masthead { border-bottom: 1px solid var(--line); }
+  .masthead-inner { padding: 68px 0 52px; display: flex; flex-direction: column; gap: 22px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .handle { font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 .rule { color: var(--accent); }
+  .role {
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .lede {
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    line-height: 1.5;
+    max-width: 34ch;
+    margin: 4px 0 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lede b { color: var(--accent); font-weight: 700; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--mono); font-size: 13.5px; margin-top: 6px; }
+  .contact span { color: var(--faint); }
+  .contact .ph { color: var(--accent); border-bottom: 1px dashed currentColor; }
+
+  /* ---- Language toggle ---- */
+  .langtoggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; font-family: var(--mono); flex: 0 0 auto; }
+  .langtoggle .lt { background: transparent; border: 0; color: var(--faint); font: inherit; font-size: 12px; letter-spacing: 0.08em; padding: 5px 11px; cursor: pointer; }
+  .langtoggle .lt + .lt { border-left: 1px solid var(--line-strong); }
+  .langtoggle .lt.active { background: var(--accent-soft); color: var(--accent); }
+  .langtoggle .lt:hover { color: var(--ink); }
+
+  /* ---- Facts strip ---- */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .fact { padding: 26px 28px; border-left: 1px solid var(--line); }
+  .fact:first-child { border-left: 0; padding-left: 0; }
+  .fact .n { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .fact .l { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* ---- Sections ---- */
+  section { padding: 58px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 30px; }
+  h2 { font-size: 1.05rem; font-weight: 700; margin: 12px 0 0; letter-spacing: -0.01em; }
+  .prose { max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+  .prose b { color: var(--ink); font-weight: 650; }
+  .prose .hl { color: var(--accent); font-weight: 600; }
+
+  /* ---- Skills ---- */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .skill { background: var(--surface); padding: 22px 24px; }
+  .skill h3 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); margin: 0 0 14px; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--mono); font-size: 12.5px; color: var(--ink);
+    background: var(--ground); border: 1px solid var(--line-strong);
+    padding: 4px 9px; border-radius: 3px; white-space: nowrap;
+  }
+  .skill.learning .tag { border-style: dashed; color: var(--muted); }
+
+  /* ---- Projects ---- */
+  .projects { display: flex; flex-direction: column; gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 30px 32px;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .spec { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; }
+  .spec .sep { color: var(--accent); }
+  .card h3 { font-size: 1.6rem; margin: 0; letter-spacing: -0.02em; font-weight: 750; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .card h3 a.proj-link { color: inherit; text-decoration: none; display: inline-flex; align-items: baseline; gap: 9px; }
+  .card h3 a.proj-link::after { content: "↗"; font-size: 0.6em; color: var(--faint); transition: color .15s ease, transform .15s ease; }
+  .card h3 a.proj-link:hover { color: var(--accent); }
+  .card h3 a.proj-link:hover::after { color: var(--accent); transform: translate(2px, -2px); }
+  .card h3 a.proj-link:focus-visible { color: var(--accent); }
+  .card .tagline { font-size: 1.02rem; color: var(--accent); font-weight: 550; margin: 7px 0 16px; }
+  .card p { margin: 0; color: var(--muted); max-width: 66ch; font-size: 1.02rem; }
+  .card .repo { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 16px; }
+  .demo { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .demo .lab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 6px; }
+  .demo p { color: var(--ink); font-size: 0.98rem; }
+  .demo p b { color: var(--accent); font-weight: 650; }
+
+  /* ---- Parcours ---- */
+  .xp { display: flex; flex-direction: column; }
+  .xp-row { display: grid; grid-template-columns: 160px 1fr; gap: 22px; padding: 17px 0; border-top: 1px solid var(--line); }
+  .xp-row:first-child { border-top: 0; padding-top: 0; }
+  .xp .when { font-family: var(--mono); font-size: 12.5px; color: var(--faint); padding-top: 2px; line-height: 1.5; }
+  .xp .what h4 { margin: 0; font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; }
+  .xp .what .org { color: var(--accent); font-weight: 600; }
+  .xp .what p { margin: 5px 0 0; color: var(--muted); font-size: 0.97rem; max-width: 60ch; }
+  .badge { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--pos); border: 1px solid var(--pos); padding: 1px 6px; border-radius: 3px; }
+  @media (max-width: 720px) { .xp-row { grid-template-columns: 1fr; gap: 5px; } }
+
+  /* ---- Ethos / CTA ---- */
+  .ethos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .ethos .big { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; font-weight: 750; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+  .ethos .big em { color: var(--accent); font-style: normal; }
+  .cta-links { display: flex; flex-direction: column; gap: 12px; font-family: var(--mono); font-size: 14px; margin-top: 20px; }
+  .cta-links a, .cta-links .ph { display: inline-flex; gap: 10px; }
+  .cta-links .k { color: var(--faint); min-width: 92px; }
+
+  footer { padding: 30px 0 46px; }
+  footer .fnote { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .facts { grid-template-columns: 1fr; }
+    .fact { border-left: 0; border-top: 1px solid var(--line); padding-left: 0 !important; }
+    .fact:first-child { border-top: 0; }
+    .skills { grid-template-columns: 1fr; }
+    .ethos { grid-template-columns: 1fr; gap: 24px; }
+    .card { padding: 24px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card:hover { transform: none; }
+  }
+</style>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <div class="topbar">
+      <div class="handle">@kevzi · Villeneuve-le-Roi (94) · remote</div>
+      <div class="langtoggle" role="group" aria-label="Language / Langue">
+        <button type="button" class="lt" data-lang="en">EN</button>
+        <button type="button" class="lt" data-lang="fr">FR</button>
+      </div>
+    </div>
+    <h1>Kevin<span class="rule">.</span></h1>
+    <div class="role" data-t="role">Critical infrastructure &amp; DevOps — Linux, automation, deployment, reliability</div>
+    <p class="lede" data-t="lede">I build trading systems and on-chain tools, from signal to production. And <b>I measure before I bet.</b></p>
+    <div class="contact">
+      <span data-t="contact_label">Contact —</span>
+      <a href="mailto:conankevin.g@gmail.com">conankevin.g@gmail.com</a>
+      <a href="https://www.root-me.org/Kevzi">RootMe</a>
+      <a href="https://tryhackme.com/p/KevCo">TryHackMe</a>
+      <a href="https://github.com/Kevzi">GitHub</a>
+      <a href="https://www.linkedin.com/in/keconan/">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact">
+      <div class="n">5+</div>
+      <div class="l" data-t="f1l">projects built — full-stack SaaS, systematic trading, on-chain tools, AI</div>
+    </div>
+    <div class="fact">
+      <div class="n">Signal → Prod</div>
+      <div class="l" data-t="f2l">full chain: data, model, risk, VPS deployment</div>
+    </div>
+    <div class="fact">
+      <div class="n">On-chain</div>
+      <div class="l" data-t="f3l">EVM, web3.py, AMM math, MEV — every assumption verified</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow" data-t="eb_profile">Profile</div>
+      <h2 data-t="h_do">What I do</h2>
+    </div>
+    <p class="prose" data-t="p_do">Data center technician by day, I code and deploy my own systems the rest of the time. Four years on <b>critical infrastructure</b> (BNP Paribas, Allianz, TotalEnergies) — Linux, networking, incident management under SLA — paired with hands-on <b>automation and deployment</b> (Python/Bash scripts, systemd services, shipping to production on VPS). I'm aiming for <span class="hl">DevOps / SRE</span>: the exact point where my infra experience meets code. My signature: rigor — I automate, I harden, and I measure before I bet.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow" data-t="eb_bg">Background</div>
+      <h2 data-t="h_bg">Four years in critical infrastructure — and a computing degree</h2>
+    </div>
+    <div class="xp">
+      <div class="xp-row">
+        <div class="when" data-t="xp1_when">Since 2025 · <span class="badge">current</span></div>
+        <div class="what"><h4 data-t="xp1_h">Data Center Technician — <span class="org">BP2I / BNP Paribas</span></h4><p data-t="xp1_p">Critical infrastructure: cabling &amp; DCIM, staging and migrations, hardware/network incident resolution under strict SLAs, ITSM traceability.</p></div>
+      </div>
+      <div class="xp-row">
+        <div class="when">2022 – 2025</div>
+        <div class="what"><h4 data-t="xp2_h">Project Coordinator / DC Technician — <span class="org">Allianz</span></h4><p data-t="xp2_p">~5 integration projects per week, 98% First-Time-Right. 500+ devices deployed (Oracle, Lenovo, IBM, Fortinet), capacity planning, standardization of operating procedures.</p></div>
+      </div>
+      <div class="xp-row">
+        <div class="when">2021 – 2022</div>
+        <div class="what"><h4 data-t="xp3_h">Data Center Technician — <span class="org">TotalEnergies</span></h4><p data-t="xp3_p">Datacenter operations, equipment install &amp; configuration, ITSM, server-room relocation with service continuity.</p></div>
+      </div>
+      <div class="xp-row">
+        <div class="when">2018 – 2021</div>
+        <div class="what"><h4 data-t="xp4_h">Cartographer Operator — <span class="org">French Army</span></h4><p data-t="xp4_p">Automation of geospatial processing in Python, SQL database management, decision-support deliverables for crisis management under tight deadlines. (28th Geographic Group)</p></div>
+      </div>
+      <div class="xp-row">
+        <div class="when" data-t="xp5_when">2015 – 2017 · <span class="badge">degree</span></div>
+        <div class="what"><h4 data-t="xp5_h">BTS SIO — Computing Services for Organizations</h4><p data-t="xp5_p">F2I Vincennes. State diploma in computing (2-year higher education).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow" data-t="eb_skills">Skills</div>
+      <h2 data-t="h_toolbox">The toolbox</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Infrastructure &amp; DevOps</h3>
+        <div class="tags">
+          <span class="tag">Linux (Debian/Ubuntu)</span><span class="tag">Bash</span><span class="tag">Python</span><span class="tag">PowerShell</span>
+          <span class="tag">systemd</span><span class="tag" data-t="tag_auto">automation</span><span class="tag" data-t="tag_net">network (Cisco, DNS, VPN)</span>
+          <span class="tag">CMDB</span><span class="tag">ITSM / ServiceNow</span><span class="tag">incident / SLA</span><span class="tag" data-t="tag_vps">VPS deployment</span><span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill learning">
+        <h3 data-t="sk2_h">Cloud, containers &amp; CI/CD — AWS cert in progress</h3>
+        <div class="tags">
+          <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">CI/CD (GitHub Actions)</span>
+          <span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Kubernetes</span>
+        </div>
+      </div>
+      <div class="skill">
+        <h3 data-t="sk3_h">Development &amp; data</h3>
+        <div class="tags">
+          <span class="tag">Python (pandas, numpy)</span><span class="tag">SQL / MySQL</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">REST API</span>
+        </div>
+      </div>
+      <div class="skill">
+        <h3 data-t="sk4_h">Security · ML · Languages</h3>
+        <div class="tags">
+          <span class="tag">pentest (RootMe, TryHackMe)</span><span class="tag">Kali</span><span class="tag">LightGBM</span><span class="tag">RL (PPO)</span><span class="tag">web3 / EVM</span>
+          <span class="tag" data-t="tag_frn">French (native)</span><span class="tag" data-t="tag_ent">English (technical)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow" data-t="eb_work">Work</div>
+      <h2 data-t="h_projects">Projects — full-stack, quant &amp; on-chain</h2>
+    </div>
+    <div class="projects">
+
+      <article class="card">
+        <div class="spec">DJANGO <span class="sep">·</span> REACT <span class="sep">·</span> POSTGRESQL <span class="sep">·</span> REST API <span class="sep">·</span> MULTI-TENANT</div>
+        <h3><a class="proj-link" href="https://github.com/Kevzi/ge-carbone" target="_blank" rel="noopener">ge-carbone — LedgerCarbon</a></h3>
+        <div class="tagline" data-t="c1_tag">Carbon-accounting SaaS for chartered-accountancy firms.</div>
+        <a class="repo" href="https://github.com/Kevzi/ge-carbone" target="_blank" rel="noopener">github.com/Kevzi/ge-carbone ↗</a>
+        <p data-t="c1_p">Full-stack multi-tenant application that turns classic accounting into carbon accounting: ingestion and normalization of French accounting-entry files (FEC), purchase categorization, conversion to CO₂-equivalent (Scope 1, 2, 3) via ADEME's Empreinte database. Django backend (REST API, per-tenant schema data isolation), React frontend, PostgreSQL.</p>
+        <div class="demo">
+          <span class="lab" data-t="lab_shows">What it shows</span>
+          <p data-t="c1_demo"><b>Full-stack</b> engineering and database design: REST API, <b>multi-tenant</b> architecture (per-firm data isolation), on a real product for a regulated market (ESG / carbon reporting).</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="spec">PYTHON <span class="sep">·</span> PANDAS <span class="sep">·</span> CTRADER OPENAPI <span class="sep">·</span> VPS / SYSTEMD</div>
+        <h3><a class="proj-link" href="https://github.com/Kevzi/lodestar" target="_blank" rel="noopener">Lodestar</a></h3>
+        <div class="tagline" data-t="c2_tag">Multi-asset trend-following engine — from signal to production.</div>
+        <a class="repo" href="https://github.com/Kevzi/lodestar" target="_blank" rel="noopener">github.com/Kevzi/lodestar ↗</a>
+        <p data-t="c2_p">Complete systematic system: momentum signal (TSMOM), vol-targeting, portfolio construction (class-parity / HRP), causal look-ahead-free backtest, and Monte-Carlo crossing-probability estimation. Live execution via cTrader OpenAPI with a dry-run safeguard and hedging management, a risk circuit breaker, and production deployment on VPS (data recorder, trading, dashboard — systemd services).</p>
+        <div class="demo">
+          <span class="lab" data-t="lab_shows">What it shows</span>
+          <p data-t="c2_demo"><b>Production deployment &amp; operations</b>: shipping to a VPS via systemd services, automated daily run, monitoring (real-time dashboard), risk circuit breaker. Plus the rigor: carry cost added to the backtest, measured rather than ignored.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="spec">PYTHON <span class="sep">·</span> LIGHTGBM <span class="sep">·</span> PPO / STABLE-BASELINES3 <span class="sep">·</span> FREQTRADE</div>
+        <h3><a class="proj-link" href="https://github.com/Kevzi/ApexQuant" target="_blank" rel="noopener">ApexQuant</a></h3>
+        <div class="tagline" data-t="c3_tag">ML × RL trading — LightGBM alpha, reinforcement-learning execution.</div>
+        <a class="repo" href="https://github.com/Kevzi/ApexQuant" target="_blank" rel="noopener">github.com/Kevzi/ApexQuant ↗</a>
+        <p data-t="c3_p">Two-stage architecture: a LightGBM alpha pipeline and a reinforcement-learning execution agent (PPO, Stable-Baselines3), built on Freqtrade / FreqAI. Full backtesting and prop-firm safeguards.</p>
+        <div class="demo">
+          <span class="lab" data-t="lab_shows">What it shows</span>
+          <p data-t="c3_demo">ML and RL applied to a real domain — and rigorous out-of-sample validation that <b>honestly concluded there was no edge</b> (negative expectancy measured over hundreds of trades), instead of telling itself a story.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="spec">PYTHON <span class="sep">·</span> WEB3.PY <span class="sep">·</span> EVM / BASE <span class="sep">·</span> UNISWAP V3</div>
+        <h3><a class="proj-link" href="https://github.com/Kevzi/MEVLab" target="_blank" rel="noopener">MEVLab</a></h3>
+        <div class="tagline" data-t="c4_tag">On-chain MEV measurement &amp; simulation toolkit.</div>
+        <a class="repo" href="https://github.com/Kevzi/MEVLab" target="_blank" rel="noopener">github.com/Kevzi/MEVLab ↗</a>
+        <p data-t="c4_p">A suite of read-only tools to measure cross-DEX arbitrage edge on Base <em>before</em> risking a cent: spread reading (Uni V3 concentrated-liquidity math + Aerodrome AMM), verification of every on-chain address, a same-block capturability monitor, and a price-impact simulator that tells a real opportunity from a mirage (fee wall, thin pools).</p>
+        <div class="demo">
+          <span class="lab" data-t="lab_shows">What it shows</span>
+          <p data-t="c4_demo">On-chain / DeFi engineering, AMM math, and <b>measurement discipline</b>: proving feasibility with real data before executing.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="spec" data-t="c5_spec">PYTHON <span class="sep">·</span> AI / LEARNING <span class="sep">·</span> WIP</div>
+        <h3>DeepFold <span class="badge" style="color:var(--faint);border-color:var(--line-strong)" data-t="c5_badge">wip</span></h3>
+        <div class="tagline" data-t="c5_tag">Decision AI for online poker.</div>
+        <p data-t="c5_p">An exploratory project in progress: a decision agent for online poker (game theory, machine learning). Private repo — code available on request.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="ethos">
+      <div>
+        <div class="eyebrow" data-t="eb_method">Method</div>
+        <p class="big" data-t="big">I don't sell promises. I build, I measure, and I tell the truth about <em>what the data says</em>.</p>
+      </div>
+      <div>
+        <p class="prose" style="margin-bottom:0" data-t="prose_cta">Available for <b>freelance</b> and <b>remote</b> roles — quant, data, crypto engineering. If you're looking for someone who ships real systems and doesn't lie to themselves about results, let's talk.</p>
+        <div class="cta-links">
+          <a href="mailto:conankevin.g@gmail.com"><span class="k">Email</span> conankevin.g@gmail.com</a>
+          <a href="https://www.root-me.org/Kevzi"><span class="k">RootMe</span> root-me.org/Kevzi</a>
+          <a href="https://tryhackme.com/p/KevCo"><span class="k">TryHackMe</span> tryhackme.com/p/KevCo</a>
+          <a href="https://github.com/Kevzi"><span class="k">GitHub</span> github.com/Kevzi</a>
+          <a href="https://www.linkedin.com/in/keconan/"><span class="k">LinkedIn</span> linkedin.com/in/keconan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fnote" data-t="foot">Built without a template.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var T = {
+    role:    { en: `Critical infrastructure &amp; DevOps — Linux, automation, deployment, reliability`,
+               fr: `Infrastructure critique &amp; DevOps — Linux, automatisation, déploiement, fiabilité` },
+    lede:    { en: `I build trading systems and on-chain tools, from signal to production. And <b>I measure before I bet.</b>`,
+               fr: `Je construis des systèmes de trading et des outils on-chain, du signal à la production. Et <b>je mesure avant de parier.</b>` },
+    contact_label: { en: `Contact —`, fr: `Contact —` },
+
+    f1l: { en: `projects built — full-stack SaaS, systematic trading, on-chain tools, AI`,
+           fr: `projets construits — SaaS full-stack, trading systématique, outils on-chain, IA` },
+    f2l: { en: `full chain: data, model, risk, VPS deployment`,
+           fr: `chaîne complète : données, modèle, risque, déploiement VPS` },
+    f3l: { en: `EVM, web3.py, AMM math, MEV — every assumption verified`,
+           fr: `EVM, web3.py, maths d'AMM, MEV — chaque hypothèse vérifiée` },
+
+    eb_profile: { en: `Profile`, fr: `Profil` },
+    h_do:       { en: `What I do`, fr: `Ce que je fais` },
+    p_do: { en: `Data center technician by day, I code and deploy my own systems the rest of the time. Four years on <b>critical infrastructure</b> (BNP Paribas, Allianz, TotalEnergies) — Linux, networking, incident management under SLA — paired with hands-on <b>automation and deployment</b> (Python/Bash scripts, systemd services, shipping to production on VPS). I'm aiming for <span class="hl">DevOps / SRE</span>: the exact point where my infra experience meets code. My signature: rigor — I automate, I harden, and I measure before I bet.`,
+            fr: `Technicien data center le jour, je code et je déploie mes propres systèmes le reste du temps. Quatre ans sur des <b>infrastructures critiques</b> (BNP Paribas, Allianz, TotalEnergies) — Linux, réseau, gestion d'incidents sous SLA — doublés d'une pratique concrète de l'<b>automatisation et du déploiement</b> (scripts Python/Bash, services systemd, mise en production sur VPS). Je vise le <span class="hl">DevOps / SRE</span> : le point exact où mon expérience infra rencontre le code. Ma marque de fabrique : la rigueur — j'automatise, je fiabilise, et je mesure avant de parier.` },
+
+    eb_bg: { en: `Background`, fr: `Parcours` },
+    h_bg:  { en: `Four years in critical infrastructure — and a computing degree`,
+             fr: `Quatre ans en infrastructure critique — et un diplôme informatique` },
+
+    xp1_when: { en: `Since 2025 · <span class="badge">current</span>`, fr: `Depuis 2025 · <span class="badge">en poste</span>` },
+    xp1_h:    { en: `Data Center Technician — <span class="org">BP2I / BNP Paribas</span>`,
+                fr: `Technicien Data Center — <span class="org">BP2I / BNP Paribas</span>` },
+    xp1_p:    { en: `Critical infrastructure: cabling &amp; DCIM, staging and migrations, hardware/network incident resolution under strict SLAs, ITSM traceability.`,
+                fr: `Infrastructures critiques : brassage &amp; DCIM, staging et migrations, résolution d'incidents hardware/réseau sous SLA stricts, traçabilité ITSM.` },
+
+    xp2_h: { en: `Project Coordinator / DC Technician — <span class="org">Allianz</span>`,
+             fr: `Coordinateur de projet / Technicien DC — <span class="org">Allianz</span>` },
+    xp2_p: { en: `~5 integration projects per week, 98% First-Time-Right. 500+ devices deployed (Oracle, Lenovo, IBM, Fortinet), capacity planning, standardization of operating procedures.`,
+             fr: `~5 projets d'intégration par semaine, 98 % First-Time-Right. +500 équipements déployés (Oracle, Lenovo, IBM, Fortinet), capacity planning, standardisation des procédures d'exploitation.` },
+
+    xp3_h: { en: `Data Center Technician — <span class="org">TotalEnergies</span>`,
+             fr: `Technicien Data Center — <span class="org">TotalEnergies</span>` },
+    xp3_p: { en: `Datacenter operations, equipment install &amp; configuration, ITSM, server-room relocation with service continuity.`,
+             fr: `Exploitation datacenter, installation &amp; configuration d'équipements, ITSM, déménagement de salles serveurs en continuité de service.` },
+
+    xp4_h: { en: `Cartographer Operator — <span class="org">French Army</span>`,
+             fr: `Opérateur cartographe — <span class="org">Armée de Terre</span>` },
+    xp4_p: { en: `Automation of geospatial processing in Python, SQL database management, decision-support deliverables for crisis management under tight deadlines. (28th Geographic Group)`,
+             fr: `Automatisation de traitements géospatiaux en Python, gestion de bases SQL, supports décisionnels en gestion de crise sous délais stricts. (28ᵉ groupe géographique)` },
+
+    xp5_when: { en: `2015 – 2017 · <span class="badge">degree</span>`, fr: `2015 – 2017 · <span class="badge">diplôme</span>` },
+    xp5_h:    { en: `BTS SIO — Computing Services for Organizations`, fr: `BTS SIO — Services Informatiques aux Organisations` },
+    xp5_p:    { en: `F2I Vincennes. State diploma in computing (2-year higher education).`,
+                fr: `F2I Vincennes. Diplôme d'État en informatique (bac+2).` },
+
+    eb_skills:  { en: `Skills`, fr: `Compétences` },
+    h_toolbox:  { en: `The toolbox`, fr: `La boîte à outils` },
+    sk2_h: { en: `Cloud, containers &amp; CI/CD — AWS cert in progress`, fr: `Cloud, conteneurs &amp; CI/CD — certif AWS en préparation` },
+    sk3_h: { en: `Development &amp; data`, fr: `Développement &amp; données` },
+    sk4_h: { en: `Security · ML · Languages`, fr: `Sécurité · ML · Langues` },
+    tag_auto: { en: `automation`, fr: `automatisation` },
+    tag_net:  { en: `network (Cisco, DNS, VPN)`, fr: `réseau (Cisco, DNS, VPN)` },
+    tag_vps:  { en: `VPS deployment`, fr: `déploiement VPS` },
+    tag_frn:  { en: `French (native)`, fr: `FR natif` },
+    tag_ent:  { en: `English (technical)`, fr: `EN technique` },
+
+    eb_work:     { en: `Work`, fr: `Réalisations` },
+    h_projects:  { en: `Projects — full-stack, quant &amp; on-chain`, fr: `Projets — full-stack, quant &amp; on-chain` },
+    lab_shows:   { en: `What it shows`, fr: `Ce que ça démontre` },
+
+    c1_tag: { en: `Carbon-accounting SaaS for chartered-accountancy firms.`,
+              fr: `SaaS de comptabilité carbone pour cabinets d'expertise comptable.` },
+    c1_p:   { en: `Full-stack multi-tenant application that turns classic accounting into carbon accounting: ingestion and normalization of French accounting-entry files (FEC), purchase categorization, conversion to CO₂-equivalent (Scope 1, 2, 3) via ADEME's Empreinte database. Django backend (REST API, per-tenant schema data isolation), React frontend, PostgreSQL.`,
+              fr: `Application full-stack multi-tenant qui transforme la comptabilité classique en comptabilité carbone : ingestion et normalisation des Fichiers d'Écritures Comptables (FEC), catégorisation des achats, conversion en équivalent CO₂ (Scope 1, 2, 3) via la base Empreinte de l'ADEME. Backend Django (API REST, isolation des données par schéma tenant), frontend React, PostgreSQL.` },
+    c1_demo:{ en: `<b>Full-stack</b> engineering and database design: REST API, <b>multi-tenant</b> architecture (per-firm data isolation), on a real product for a regulated market (ESG / carbon reporting).`,
+              fr: `Ingénierie <b>full-stack</b> et conception de base de données : API REST, architecture <b>multi-tenant</b> (isolation des données par cabinet), sur un produit réel pour un marché réglementé (ESG / bilan carbone).` },
+
+    c2_tag: { en: `Multi-asset trend-following engine — from signal to production.`,
+              fr: `Moteur de trend-following multi-actifs — du signal à la production.` },
+    c2_p:   { en: `Complete systematic system: momentum signal (TSMOM), vol-targeting, portfolio construction (class-parity / HRP), causal look-ahead-free backtest, and Monte-Carlo crossing-probability estimation. Live execution via cTrader OpenAPI with a dry-run safeguard and hedging management, a risk circuit breaker, and production deployment on VPS (data recorder, trading, dashboard — systemd services).`,
+              fr: `Système systématique complet : signal de momentum (TSMOM), vol-targeting, construction de portefeuille (class-parity / HRP), backtest causal sans look-ahead et estimation de probabilité de passage par Monte-Carlo. Exécution live via cTrader OpenAPI avec garde-fou dry-run et gestion du hedging, circuit breaker de risque, et déploiement en production sur VPS (recorder de données, trading, dashboard — services systemd).` },
+    c2_demo:{ en: `<b>Production deployment &amp; operations</b>: shipping to a VPS via systemd services, automated daily run, monitoring (real-time dashboard), risk circuit breaker. Plus the rigor: carry cost added to the backtest, measured rather than ignored.`,
+              fr: `<b>Mise en production &amp; exploitation</b> : déploiement sur VPS via services systemd, run quotidien automatisé, monitoring (dashboard temps réel), circuit breaker de risque. Plus la rigueur : coût de portage ajouté au backtest, mesuré plutôt qu'ignoré.` },
+
+    c3_tag: { en: `ML × RL trading — LightGBM alpha, reinforcement-learning execution.`,
+              fr: `Trading ML × RL — alpha LightGBM, exécution par renforcement.` },
+    c3_p:   { en: `Two-stage architecture: a LightGBM alpha pipeline and a reinforcement-learning execution agent (PPO, Stable-Baselines3), built on Freqtrade / FreqAI. Full backtesting and prop-firm safeguards.`,
+              fr: `Architecture à deux étages : un pipeline d'alpha en LightGBM et un agent d'exécution par apprentissage par renforcement (PPO, Stable-Baselines3), bâti sur Freqtrade / FreqAI. Backtesting complet et garde-fous prop-firm.` },
+    c3_demo:{ en: `ML and RL applied to a real domain — and rigorous out-of-sample validation that <b>honestly concluded there was no edge</b> (negative expectancy measured over hundreds of trades), instead of telling itself a story.`,
+              fr: `ML et RL appliqués à un domaine réel — et validation out-of-sample rigoureuse qui a <b>honnêtement conclu à l'absence d'edge</b> (expectancy négative mesurée sur des centaines de trades), au lieu de se raconter une histoire.` },
+
+    c4_tag: { en: `On-chain MEV measurement &amp; simulation toolkit.`,
+              fr: `Toolkit de mesure &amp; simulation MEV on-chain.` },
+    c4_p:   { en: `A suite of read-only tools to measure cross-DEX arbitrage edge on Base <em>before</em> risking a cent: spread reading (Uni V3 concentrated-liquidity math + Aerodrome AMM), verification of every on-chain address, a same-block capturability monitor, and a price-impact simulator that tells a real opportunity from a mirage (fee wall, thin pools).`,
+              fr: `Suite d'outils read-only pour mesurer l'edge d'arbitrage cross-DEX sur Base <em>avant</em> de risquer un centime : lecture de spreads (maths de liquidité concentrée Uni V3 + AMM Aerodrome), vérification de chaque adresse on-chain, monitor de capturabilité same-block, et simulateur de price-impact qui distingue une vraie opportunité d'un mirage (mur des frais, pools fins).` },
+    c4_demo:{ en: `On-chain / DeFi engineering, AMM math, and <b>measurement discipline</b>: proving feasibility with real data before executing.`,
+              fr: `Ingénierie on-chain / DeFi, maths d'AMM, et <b>discipline de mesure</b> : prouver la faisabilité avec des données réelles avant d'exécuter.` },
+
+    c5_spec:  { en: `PYTHON <span class="sep">·</span> AI / LEARNING <span class="sep">·</span> WIP`,
+                fr: `PYTHON <span class="sep">·</span> IA / APPRENTISSAGE <span class="sep">·</span> EN COURS` },
+    c5_badge: { en: `wip`, fr: `en cours` },
+    c5_tag:   { en: `Decision AI for online poker.`, fr: `IA de décision pour le poker en ligne.` },
+    c5_p:     { en: `An exploratory project in progress: a decision agent for online poker (game theory, machine learning). Private repo — code available on request.`,
+                fr: `Projet en cours d'exploration : agent de décision pour le poker en ligne (théorie des jeux, apprentissage automatique). Repo privé — code disponible sur demande.` },
+
+    eb_method: { en: `Method`, fr: `Méthode` },
+    big:  { en: `I don't sell promises. I build, I measure, and I tell the truth about <em>what the data says</em>.`,
+            fr: `Je ne vends pas de promesse. Je construis, je mesure, et je dis la vérité sur <em>ce que disent les données</em>.` },
+    prose_cta: { en: `Available for <b>freelance</b> and <b>remote</b> roles — quant, data, crypto engineering. If you're looking for someone who ships real systems and doesn't lie to themselves about results, let's talk.`,
+                 fr: `Disponible pour du <b>freelance</b> et des postes <b>remote</b> — quant, data, ingénierie crypto. Si vous cherchez quelqu'un qui livre des systèmes réels et qui ne se ment pas sur les résultats, parlons-en.` },
+    foot: { en: `Built without a template.`, fr: `Construit sans template.` }
+  };
+
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.lt'));
+
+  function apply(lang) {
+    if (lang !== 'fr') lang = 'en';
+    var nodes = document.querySelectorAll('[data-t]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-t');
+      if (T[key] && T[key][lang] != null) nodes[i].innerHTML = T[key][lang];
+    }
+    document.documentElement.setAttribute('lang', lang);
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle('active', btns[j].getAttribute('data-lang') === lang);
+    }
+    try { localStorage.setItem('portfolio_lang', lang); } catch (e) {}
+  }
+
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener('click', function () { apply(this.getAttribute('data-lang')); });
+  }
+
+  var init = 'en';
+  try {
+    var saved = localStorage.getItem('portfolio_lang');
+    if (saved === 'fr' || saved === 'en') init = saved;
+  } catch (e) {}
+  apply(init);
+})();
+</script>
